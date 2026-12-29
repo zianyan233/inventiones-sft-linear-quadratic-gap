@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the original problem source."
+title: "A gap between linear and quadratic block growth for shifts of finite type in every dimension"
+type: software
+authors:
+  - given-names: Yuanhongde
+    family-names: Wang
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: 1.0.0
+date-released: 2026-12-29
+repository-code: "https://github.com/zianyan233/inventiones-sft-linear-quadratic-gap"
+license-url: "https://github.com/zianyan233/inventiones-sft-linear-quadratic-gap/blob/main/LICENSE"

@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Span}{\operatorname{span}}
+\title{A gap between linear and quadratic block growth\\
+for shifts of finite type in every dimension}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $N(n)$ count the side-$n$ cubes occurring in a nonempty shift of
+finite type over $\Z^d$. If $\liminf N(n)/n^2=0$, then the shift is
+a finite union of translation orbits and $N(n)=O(n)$. Thus neither
+polynomial growth exponent can lie strictly between one and two.
+The main step, valid without finite type, is a uniform finite cover
+by sets of configurations periodic under rank-$(d-1)$ subgroups.
+Averaging dilated linear relations gives a sum of periodic functions.
+Mixed differences then allow a single cube of the original configuration
+to record two independently translated words, ruling out two simultaneous
+long periods in different directions.
+\end{abstract}
+
+\section{The realization problem}
+
+Let $G=\Z^d$, $d\ge1$, and let $X\subseteq A^G$ be a nonempty closed
+translation-invariant set over a finite alphabet. Put
+\[
+ B_n=\{0,\ldots,n-1\}^d,\quad N(n)=|\{x|_{B_n}:x\in X\}|,
+\]
+\[
+ P_-=\liminf_{n\to\infty}\frac{\log N(n)}{\log n},\quad
+ P_+=\limsup_{n\to\infty}\frac{\log N(n)}{\log n}.
+\]
+Only globally occurring patterns count. A shift of finite type (SFT)
+is defined by forbidding translates of finitely many finite patterns.
+Meyerovitch \cite{M}, in the last paragraph of \S6.5 of the author
+version, discusses finding SFTs of polynomial growth rate in $(1,2)$:
+the underlying $p$-adic systems already have exponent two. This is
+an unnumbered realization target, not a conjecture asserting existence.
+We use the two exponents of \S2, not the entropy dimension.
+
+\begin{theorem}\label{main}
+For an SFT exactly one of the following holds:
+\begin{enumerate}
+\item $X$ is finite and $N(n)$ is eventually constant;
+\item $X$ is infinite, consists of finitely many translation orbits,
+and $N(n)=\Theta(n)$;
+\item $N(n)\ge c n^2$ for all sufficiently large $n$, for some $c>0$.
+\end{enumerate}
+In particular, if $P_-<2$, then $P_-=P_+\in\{0,1\}$.
+\end{theorem}
+
+Both boundaries occur. On one axis require a nondecreasing sequence
+on an ordered alphabet of two or three symbols, and in every other
+direction require equality across adjacent sites. Every nondecreasing
+word extends by constant tails, giving respectively $n+1$ and
+$\binom{n+2}{2}$ patterns.
+
+Write $T_v f(t)=f(t+v)$, $\Delta_v=T_v-1$, and let $\Fix(H)$
+denote the configurations fixed by all $T_h$, $h\in H$.
+The following is the structural part of the proof.
+
+\begin{theorem}\label{cover}
+For any subshift with $\liminf_{n\to\infty} N(n)/n^2=0$ there are
+finitely many rank-$(d-1)$ subgroups $L_i\le G$, independent of the
+point, such that $X\subseteq\bigcup_i\Fix(L_i)$.
+\end{theorem}
+
+A single nonzero period for each point would not give this conclusion in
+higher dimensions. We use the annihilator method of Kari and
+Szabados \cite{KS} and the dilation averaging argument of Greenfeld
+and Tao \cite{GT}. We include the details for simultaneous signed
+relations. The important distinction is between a \emph{sum} of
+periodic layers and membership in a \emph{union} of periodic systems.
+
+\section{A common list of layers}
+
+Identify the letters with distinct positive integers at most $M$.
+Throughout this section assume the hypothesis of Theorem~\ref{cover}.
+For every fixed integer $C\ge1$ there are arbitrarily large $m$ with
+$N(Cm)<m^2$: take $m=\lfloor n/C\rfloor$ along a subsequence with
+$N(n)=o(n^2)$ and use monotonicity.
+
+\begin{lemma}\label{relation}
+For any independent $a,b\in G$ there are a finite subset
+$D\subset\Z a+\Z b$ containing zero, with at least two elements,
+nonzero integers $c_v$ for $v\in D$, and an integer $Q\ge1$ such that
+\[
+ \sum_{v\in D}c_v T_{(1+tQ)v}x=0
+ \qquad (x\in X,\ t=0,1,\ldots).
+\]
+\end{lemma}
+\begin{proof}
+The grid $ia+jb$, $0\le i,j<m$, fits in a translate of $B_{Cm}$
+for fixed $C$. Choose $m$ as above. The matrix of occurring grid
+patterns as rows has fewer rows than columns. Take a nonzero rational
+null vector, clear denominators, drop zero coefficients and translate
+one support point to zero. Translation invariance gives the relation
+at every site; a singleton support is impossible by positivity.
+
+Suppose $F_r=\sum c_v T_{rv}$ kills every $x$ and $p>M\sum|c_v|$
+is prime. In the commutative ring of integer translation polynomials
+modulo $p$, $F_r^p=F_{pr}$ by Frobenius. Hence $F_{pr}x$ is zero
+modulo $p$, and its entries have absolute value strictly less than
+$p$. They vanish over the integers. Take $Q$ to be the product of
+all primes up to $M\sum |c_v|$. Every prime factor of $1+tQ$ is
+permitted, so iteration starting at $r=1$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{layers}
+There is a fixed nonempty finite list of rank-$(d-1)$ subgroups
+$H_i$ with distinct rational spans such that each $x\in X$ has a
+representation
+\[
+                   x=\sum_{i\in I} f_i,\qquad
+ f_i:G\longrightarrow\R\ \text{bounded and fixed by }H_i.
+\]
+\end{lemma}
+\begin{proof}
+Consider the space of bounded real functions satisfying all finite
+real linear relations among translates common to $X$. It contains
+$X$, is translation invariant, and contains every bounded pointwise
+limit of its elements. Start with $x$ and the zero subgroup.
+Suppose a current summand $f$ in this space is fixed by a prescribed
+rank-$k$ subgroup $H$, $k<d-1$. Choose two integer vectors independent
+modulo $\Span_\Q H$, and use Lemma~\ref{relation} for this pair.
+For each nonzero $v\in D$ form
+\[
+ A_{v,N}=\frac1N\sum_{t=0}^{N-1}T_{(1+tQ)v}f.
+\]
+By boundedness and countability take a single subsequence along which
+all these functions converge pointwise, say to $g_v$. Each limit
+lies in the same space, is fixed by $H$, and is fixed by $Qv$ since
+$\|\Delta_{Qv} A_{v,N}\|_\infty\le2\|f\|_\infty/N$.
+Averaging the relation gives
+$f=-\sum_{v\ne0}(c_v/c_0)g_v$.
+Each prescribed subgroup $H+\Z Qv$ now has rank $k+1$.
+
+The choices of planes and relations at the finitely many nodes
+depend only on $X$ and the prescribed subgroups, not on the values
+of the summands. Even zero summands may be retained. At rank $d-1$
+group equal rational spans by adding their summands and intersecting
+their subgroups; the intersection has the same rank since each
+subgroup has finite index in the integer points of its span.
+For $d=1$ no splitting is needed.
+\end{proof}
+
+\section{From a sum to a finite cover}
+
+Choose surjective integer linear forms $\lambda_i:G\to\Z$ with
+kernel the integer points of $\Span_\Q H_i$. Choose $b_i$ with
+$\lambda_i(b_i)=1$, and $M_i\ge1$ with
+$M_i\ker\lambda_i\subseteq H_i$. For each ordered pair $i\ne j$ choose
+\[
+ u_{ij}\in H_j,\quad \lambda_i(u_{ij})>0,\qquad
+ D_i=\prod_{j\ne i}\Delta_{u_{ij}},\qquad y_i=D_i x=D_i f_i.
+\]
+The vectors exist because the spans are distinct. The last equality
+holds since one factor kills each other summand. In particular $y_i$
+is fixed by $H_i$, and unlike the possibly nonlocal $f_i$, it can
+be read by a fixed finite stencil on $x$.
+
+\begin{lemma}\label{read}
+There is a single positive integer $q$ such that for every $x\in X$
+and every $i\ne j$, at least one of the following holds:
+\[
+           T_{q u_{ij}}y_i=y_i,\qquad T_{q u_{ji}}y_j=y_j .
+\]
+\end{lemma}
+\begin{proof}
+Write $u=u_{ij}$ and $v=u_{ji}$. Take finite sets $R,S$ representing
+$G/(H_i+\Z u)$ and $G/(H_j+\Z v)$, respectively. Consider the two
+bi-infinite words
+\[
+ A(t)=(y_i(r+tu))_{r\in R},\qquad B(t)=(y_j(s+tv))_{s\in S}.
+\]
+They have finite alphabets because the $y$'s are local functions of
+$x$. At the translate $pu+hv$, $p,h\in\Z$, the observations at
+$r+\ell u$ and $s+\ell v$, $0\le\ell<n$, give the length-$n$ words
+starting at $p$ and $h$, respectively: the cross translations vanish
+by periodicity. Include the stencils in these observations. All
+required offsets fit in a fixed translate of $B_{Cn}$ for an integer
+$C$ independent of $x,n,p,h$ and of the pair, by finiteness of the
+list. Thus, writing $p_A,p_B$ for word complexities,
+\[
+                        p_A(n)p_B(n)\le N(Cn).
+\]
+Indeed every pair of words is realized by choosing the two starting
+positions independently, and equal cube patterns give equal pairs.
+
+Fix $n\ge1$ with $N(Cn)<(n+1)^2$. One word has at most $n$
+length-$n$ factors. Recall the Morse--Hedlund argument \cite{MH}: starting
+with the empty word, some step from length $k$ to $k+1$, $k<n$,
+does not increase the count. Each length-$k$ word has a unique
+successor and predecessor in the sliding sequence of windows, so
+the sequence lies on a cycle of size at most $n$ (for $k=0$ the
+word is constant). Thus $q=n!$ is a period. Since the corresponding
+representatives cover all cosets and $y_i,y_j$ have their prescribed
+periods, the word period gives the asserted global period.
+\end{proof}
+
+\begin{lemma}\label{lift}
+Let $f:G\to\R$ be bounded and fixed by $H$. Suppose
+$\Delta_{a_1}\cdots\Delta_{a_k} f=0$, $k\ge1$, and
+$w\in m_l a_l+H$ for positive integers $m_l$ for all $l$.
+Then $T_w f=f$.
+\end{lemma}
+\begin{proof}
+On $H$-fixed functions $\Delta_w$ factors as
+$(1+T_{a_l}+\cdots+T_{a_l}^{m_l-1})\Delta_{a_l}$ for each $l$.
+The operators commute, hence $\Delta_w^k f=0$.
+A bounded function $g$ with $\Delta_w^2g=0$ has $\Delta_w g=0$,
+since $g(t+rw)=g(t)+r\Delta_wg(t)$ for $r\ge0$. Apply this to
+successive bounded differences to lower the order to one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cover}]
+If the list has one member, take $L_1=H_1$. Otherwise use $q$
+from Lemma~\ref{read}. For each $i$ choose $E_i$ a common positive
+multiple of all $q\lambda_i(u_{ij})$, $j\ne i$, and put
+\[
+ w_i=M_i E_i b_i,\qquad K=\bigcap_i(H_i+\Z w_i),\qquad L_i=H_i\cap K.
+\]
+Here $K$ has finite index, so each $L_i$ has rank $d-1$.
+For $a$ any $u_{ij}$ or $q u_{ij}$,
+$w_i-(M_i E_i/\lambda_i(a))a$ belongs to $M_i\ker\lambda_i$.
+Thus whenever $T_{q u_{ij}} y_i=y_i$, Lemma~\ref{lift} applied to
+$\Delta_{q u_{ij}}D_i f_i=0$ gives $T_{w_i}f_i=f_i$.
+The same $w_i$ works for every partner. By Lemma~\ref{read} at
+most one index fails this last period test. Choose that index $i$,
+or any index if none fails. All other summands are fixed by $K$,
+and $f_i$ is fixed by $H_i$. Hence $x$ is fixed by $L_i$.
+\end{proof}
+
+\section{Using finite type}
+
+\begin{lemma}\label{graph}
+If a nonempty one-dimensional SFT has word count $p(n)$ with
+$\liminf p(n)/n^2=0$, then $p(n)=O(n)$ and there are only finitely many shift orbits.
+\end{lemma}
+\begin{proof}
+Present the shift by the graph of overlapping allowed length-$r$
+words with allowed $(r+1)$-words as edges, for $r\ge1$ large enough
+to detect all forbidden words. Trim to vertices and edges occurring
+on bi-infinite paths. Each path of $m$ edges extends at both ends
+and determines a distinct word of length $m+r$.
+
+If a strongly connected component has a vertex with two internal
+outgoing edges, there are two return walks there with different
+first edges. Repeat them to a common length $a$. Independent
+concatenation gives at least $2^{\lfloor m/a\rfloor}$ paths of
+length $m$, by extending a remainder. Thus every component containing
+a cycle must be a simple directed cycle.
+
+If a path visits three distinct cyclic components in order, fix a
+connecting path from an exit vertex of the first to an entry vertex
+of the third through the second. Insert $h$ full laps before the first
+exit and $k$ full laps at the entry to the second. For a fixed small
+$\epsilon>0$ and all large $m$, every $0\le h,k\le\epsilon m$ leaves
+room to finish to length $m$ on the third cycle. These paths are
+distinguished by the times of the first two component exits. This
+contradicts the liminf hypothesis as well.
+
+The component graph is acyclic. A bi-infinite path therefore stays
+on one cycle or travels from a first cycle to a last along a bounded
+acyclic connector. There are only finitely many connectors and phases
+up to translation. A length-$m$ segment either stays on a cycle or
+sees one of these connectors in $O(m+1)$ possible positions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $\liminf N(n)/n^2=0$. For each $L=L_i$ of
+Theorem~\ref{cover} discard an empty $X_L=X\cap\Fix(L)$.
+For the others choose a primitive normal $\lambda$, a vector $b$
+with $\lambda(b)=1$, and a finite transversal $R\subset\ker\lambda$
+for $\ker\lambda/L$. Encode $x\in X_L$ by
+\[
+                 z_t=(x(tb+r))_{r\in R},\quad t\in\Z .
+\]
+This is a bijection onto a one-dimensional SFT $Y_L$. Indeed
+every site has a unique such representation modulo $L$.
+For each forbidden pattern only finitely many translated tests are
+needed up to the time shift: take its anchor in $R$. Each test uses
+a fixed finite set of time coordinates, so forbids finitely many
+words over $A^R$. Conversely the tests exclude every forbidden
+translate on the lifted configuration.
+
+For an integer $D$ depending on $L$ and the choices, and every $n\ge1$,
+\[
+               p_{Y_L}(n)\le N(Dn),\qquad
+               N_{X_L}(n)\le p_{Y_L}(Dn).
+\]
+The first follows by enclosing all $tb+r$, $0\le t<n$, in a
+translate of $B_{Dn}$. For the second, $\lambda(B_n)$ lies in an
+interval of length at most $Dn$. The first inequality, with the
+floor argument of Section 2, gives the hypothesis of Lemma~\ref{graph}.
+The second inequality and the finite cover now give $N(n)=O(n)$.
+There are finitely many orbits since each time shift lifts to a
+translation by $b$.
+
+If $X$ is infinite, some $Y_L$ is infinite. An infinite one-dimensional
+subshift has at least $n+1$ words of length $n$: otherwise every
+point has period $n!$ by the word argument above, leaving finitely
+many points. Thus $N(Dn)\ge n+1$, which gives the linear lower bound
+by monotonicity. For finite $X$, monotonicity and boundedness suffice.
+If the nonnegative liminf is not zero, the quadratic lower bound
+holds eventually. Finally $P_-<2$ gives $N(n)\le n^{2-\delta}$ on
+an unbounded sequence for some $\delta>0$, as required.
+\end{proof}
+
+\section{Checks and scope}
+
+The small scale used to obtain the plane relations is not needed
+again: only after the finite tree, stencils and representatives have
+been fixed do we choose the common word length in Lemma~\ref{read}.
+A single line in place of the full transversal could miss aperiodic
+behavior on another coset. A period of a difference alone would not
+give a period of an unbounded function, as a linear function shows.
+Nor do the two word starts require any independence of the summands.
+They are realized by two translations of the same point.
+
+Finite type is essential to the counting step. For example, in
+dimension one take all binary sequences with at most two ones, whose
+distance when both occur is a positive square. This is a closed
+shift-invariant set with
+$1+n+\sum_{1\le k^2<n,\ k\ge1}(n-k^2)=\Theta(n^{3/2})$
+words, by counting the left position. Theorem~\ref{cover} alone
+does not preclude it. No classification above exponent two is asserted.
+
+\newpage
+\section{Verification guide}
+The Lean file \texttt{Key.lean} proves the
+implication \texttt{Gap.finiteWindowCover} for bounded real layers
+on an additive commutative group. It includes the word and grid
+arguments, local stencil readout, period lifting and final subgroup
+selection. The label type can be the set of occurring cube patterns;
+the finite representative lists may be padded to a common length.
+The construction of the layers, the lattice choices and window size,
+the graph and coding arguments, and the asymptotic conclusions are
+paper proofs, not an end-to-end formalization.
+
+To match the hypotheses of the formal statement with the proof, use
+the following dictionary.
+\begin{itemize}
+\item Take $F(i)=f_i$, let $H$ and $K$ be subgroup membership, and use
+$w_i$ as in the proof of Theorem~\ref{cover}. The list for $i$ consists
+of the $u_{ij}$, $j\ne i$. The predicate \texttt{Isolates} requires
+that for each other layer some list entry is its period.
+\item For the ordered pair $(i,j)$ the representatives $r(i,j)$ are
+those for $H_i+\Z u_{ij}$. The predicate \texttt{Covers} holds since
+each site is a representative plus an integer multiple of $u_{ij}$
+modulo $H_i$, and $D_i f_i$ is $H_i$-fixed.
+\item Use one translated cube $W$ large enough for the union of the
+offsets for all pairs. The predicate \texttt{Fits} includes every
+subset sum of the difference steps. A block label at $t$ is the
+restriction of $T_t x$ to $W$. This gives the locality and cardinality
+conditions with the same $n$ as in Lemma~\ref{read}.
+\item The common-multiple calculation in Theorem~\ref{cover} gives
+\texttt{common}; $K\subseteq H_i+\Z w_i$ gives \texttt{inc}.
+The conclusion is invariance of the sum under $K\cap H_i$ for some
+$i$. The proof of \texttt{liftPeriod} uses induction on the difference
+list instead of polynomial factorization.
+\end{itemize}
+Running \texttt{sh verify.sh} in the supplied environment checks the
+Lean file. To build the PDF separately with cached resources, run
+\par\noindent\verb|tectonic --untrusted --only-cached paper/main.tex|
+
+\begin{thebibliography}{9}
+\bibitem{M} T. Meyerovitch, Growth-type invariants for $\Z^d$
+subshifts of finite type and arithmetical classes of real numbers,
+\emph{Invent. Math.} \textbf{184} (2011), 567--589.
+DOI: 10.1007/s00222-010-0296-1. Author version arXiv:0902.0223v1,
+\S2, p.~2 and \S6.5, p.~16.
+\bibitem{KS} J. Kari and M. Szabados,
+An algebraic geometric approach to Nivat's conjecture,
+arXiv:1605.05929.
+\bibitem{GT} R. Greenfeld and T. Tao,
+The structure of translational tilings in $\Z^d$,
+arXiv:2010.03254, \S3.
+\bibitem{MH} M. Morse and G. A. Hedlund, Symbolic dynamics,
+\emph{Amer. J. Math.} \textbf{60} (1938), 815--866.
+\end{thebibliography}
+\end{document}

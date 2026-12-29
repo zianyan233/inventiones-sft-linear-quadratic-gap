@@ -1,0 +1,14 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Gap.finiteWindowCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.readWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.blockRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.wordGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gridGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.linearZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.liftPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.traceLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.pairRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.uniformCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
