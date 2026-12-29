@@ -1,5 +1,7 @@
 # A gap between linear and quadratic block growth for shifts of finite type in every dimension
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25742086)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Meyerovitch, §6.5, final paragraph](https://arxiv.org/pdf/0902.0223#page=16). Neither polynomial growth exponent of a nonempty finite-alphabet Z^d SFT lies strictly between one and two. The paper proves the full result; Lean verifies the finite-window cover implication for bounded layers.

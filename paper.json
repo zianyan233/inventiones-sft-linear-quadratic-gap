@@ -20,5 +20,7 @@
       "url": "https://arxiv.org/pdf/0902.0223#page=16"
     }
   ],
-  "scope": "[Meyerovitch, §6.5, final paragraph](https://arxiv.org/pdf/0902.0223#page=16). Neither polynomial growth exponent of a nonempty finite-alphabet Z^d SFT lies strictly between one and two. The paper proves the full result; Lean verifies the finite-window cover implication for bounded layers."
+  "scope": "[Meyerovitch, §6.5, final paragraph](https://arxiv.org/pdf/0902.0223#page=16). Neither polynomial growth exponent of a nonempty finite-alphabet Z^d SFT lies strictly between one and two. The paper proves the full result; Lean verifies the finite-window cover implication for bounded layers.",
+  "doi": "10.5281/zenodo.25742086",
+  "zenodoDoi": "10.5281/zenodo.25742086"
 }
